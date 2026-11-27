@@ -30,4 +30,23 @@ Etapas: 1 Preparación · 2 Desarrollo inicial · 3 Desarrollo central · 4 Inte
 *(por completar: Sheets Mesas/Reservas, webhook + contrato, agente T = 0, memoria, 5 herramientas, publicación)*
 
 ## Integrante 3 — Interfaz, SDD y documentación
-*(por completar: SPEC, app.py con chat/evidencia/confirmación/estados, comprobante PDF, matriz de pruebas, presentación)*
+
+- [x] **I3-T1 SPEC y diseño de la UI** (etapa 1). Completar `SPEC.md`: objetivo, alcance, turnos, historias de
+      usuario (HU-1…HU-7) y criterios de aceptación medibles (CA-1…CA-9).
+      Evidencia: `SPEC.md` sin secciones *(por completar)* propias del Integrante 3.
+- [x] **I3-T2 Streamlit local** (etapa 2). `app/app.py` (cliente delgado) con chat e historial, panel de
+      evidencia del grounding, formulario de confirmación explícita y estados vacío/cargando/error en español.
+      Módulos de apoyo `app/comprobante.py` y `app/demo_backend.py`. Modo demo para probar sin n8n.
+      Evidencia: `python -m py_compile app/app.py app/comprobante.py app/demo_backend.py` y arranque de
+      `streamlit run app/app.py` (HTTP 200).
+- [x] **I3-T3 Comprobante PDF** (etapa 2). Generación del comprobante en el cliente con `fpdf2`.
+      Evidencia: `evidencias/I3-T3_comprobante.pdf`.
+- [ ] **I3-T4 Chat y confirmación contra n8n** (etapa 3). Conectar la UI al `workflow.json` del Integrante 2
+      y validar el flujo consulta → confirmación → escritura con el contrato real.
+      Evidencia: capturas `I3-T4_chat.png`, `I3-T4_confirmacion.png`, `I3-T4_evidencia.png`.
+- [ ] **I3-T5 PDF y evidencia** (etapa 4). Recopilar evidencias de las tareas y el comprobante de una reserva
+      real. Evidencia: `evidencias/I3-T5_*`.
+- [ ] **I3-T6 Matriz de pruebas** (etapa 5). Casos: consulta, creación, sin confirmación, sin cupo, memoria.
+      Evidencia: `evidencias/I3-T6_matriz_pruebas.md` con resultado de cada caso.
+- [ ] **I3-T7 Documentación y presentación** (etapa 6). Cerrar PLAN/TASKS/AGENTS, skills propias y
+      `Presentacion.pdf`. Evidencia: `Presentacion.pdf` y su fuente en el repo.
