@@ -1,6 +1,6 @@
-# Base acordada. El Integrante 3 puede añadir lo que necesite su app.py
-# (el Codespace las instala al crearse: postCreateCommand).
-streamlit
-requests
-fpdf2
-python-dotenv
+# Dependencias del cliente Streamlit (Integrante 3).
+# El Codespace las instala al crearse (postCreateCommand).
+streamlit>=1.37
+requests>=2.31
+fpdf2>=2.7
+python-dotenv>=1.0
