@@ -56,10 +56,16 @@ fi
 
 # 6. app.py compila (si ya existe)
 if [ -f app/app.py ]; then
-  if python -m py_compile app/app.py; then
-    ok "app/app.py compila"
+  if python -m py_compile app/*.py; then
+    ok "app/*.py compila"
   else
-    falla "app/app.py compila" "error de sintaxis arriba"
+    falla "app/*.py compila" "error de sintaxis arriba"
+  fi
+  # 6b. Pruebas automáticas del cliente (contrato v2, demo, PDF e interfaz)
+  if python -m pytest -q >/tmp/pytest.txt 2>&1; then
+    ok "pruebas automáticas: $(tail -1 /tmp/pytest.txt)"
+  else
+    falla "pruebas automáticas" "ver: python -m pytest -v"
   fi
 else
   echo "  [--]    app/app.py aún no existe (lo entrega el Integrante 3)"

@@ -11,8 +11,9 @@ cd .devcontainer && docker compose up -d n8n && docker compose ps && cd ..
 # 2. n8n: abrir SIEMPRE por la URL https del puerto 5678 en la pestaña PORTS.
 #    Importar n8n/workflow.json -> reasignar credenciales -> Publish.
 
-# 3. Verificar entorno y contrato
+# 3. Verificar entorno, pruebas automáticas y contrato
 bash scripts/verificar_entorno.sh
+python -m pytest -v
 python scripts/probar_contrato.py --mensaje "¿Hay mesa para 2 hoy a las 19:00?" --guardar-propuesta /tmp/propuesta.json
 
 # 4. Interfaz (abrir por la URL https del puerto 8501 en PORTS)

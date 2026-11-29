@@ -16,6 +16,8 @@ services:
       # no agregar /var/run/docker.sock aquí: produce "duplicate mount").
       - ..:/workspaces/Proyecto-Final-Reservas:cached
     command: sleep infinity
+    ports:
+      - "8501:8501"   # Streamlit: el reenvío de Codespaces llega por la máquina del Codespace
     working_dir: /workspaces/Proyecto-Final-Reservas
     environment:
       # Contrato interno: Streamlit llama a n8n por el nombre del servicio.
