@@ -21,8 +21,11 @@ Etapas: 1 Preparación · 2 Desarrollo inicial · 3 Desarrollo central · 4 Inte
 - [ ] **I1-T6 Pruebas de humo Calendar y Sheets** (etapa 3). Credenciales conectadas en n8n; evento de prueba a la hora correcta.
       Evidencia: `I1-T6_evento_prueba.png`, `I1-T6_lectura_sheets.png`.
 - [ ] **I1-T7 Integración** (etapa 4). `workflow.json` con correcciones de integración (contrato v2, `event_id` a Sheets,
-      calendario por variable, modelo `:free`, evidencia saneada) importado y publicado; simulado desactivado; `app/` del Integrante 3 en el repo.
-      Evidencia: `python scripts/probar_contrato.py --guardar evidencias/I1-T7_contrato.json` y `python -m py_compile app/app.py`.
+      calendario por variable, modelo `:free`, evidencia saneada) importado y publicado; simulado desactivado.
+      `app/` del Integrante 3 integrado al contrato v2 (PR #4: `cliente.py`, confirmación de la `propuesta`, rechazos
+      como error, PDF desde `reserva`) con pruebas automáticas en `tests/` y en GitHub Actions.
+      Evidencia: `python -m pytest -v > evidencias/I1-T7_pytest.txt`, check verde del PR y
+      `python scripts/probar_contrato.py --guardar evidencias/I1-T7_contrato.json`.
 - [ ] **I1-T8 Prueba punta a punta** (etapa 5). Memoria, consulta, propuesta, escritura sin y con confirmación, sin duplicados, PDF.
       Evidencia: los 4 pasos de `n8n/README.md#prueba-punta-a-punta` + `--memoria` en `evidencias/I1-T8_*.json` + capturas de hoja, calendario y correo.
 - [ ] **I1-T9 Repo final** (etapa 6). Estructura completa, `workflow.json` final sin pinned data, README, etiqueta `v1.0`.
@@ -39,16 +42,17 @@ Etapas: 1 Preparación · 2 Desarrollo inicial · 3 Desarrollo central · 4 Inte
 - [x] **I3-T2 Streamlit local** (etapa 2). `app/app.py` (cliente delgado) con chat e historial, panel de
       evidencia del grounding, formulario de confirmación explícita y estados vacío/cargando/error en español.
       Módulos de apoyo `app/comprobante.py` y `app/demo_backend.py`. Modo demo para probar sin n8n.
-      Evidencia: `python -m py_compile app/app.py app/comprobante.py app/demo_backend.py` y arranque de
-      `streamlit run app/app.py` (HTTP 200).
+      Evidencia: `python -m py_compile app/*.py` y arranque de `streamlit run app/app.py` (HTTP 200).
+      *Integración (I1-T7): adaptado al contrato v2; el formulario confirma la `propuesta` del agente.*
 - [x] **I3-T3 Comprobante PDF** (etapa 2). Generación del comprobante en el cliente con `fpdf2`.
-      Evidencia: `evidencias/I3-T3_comprobante.pdf`.
+      Evidencia: `evidencias/I3-T3_comprobante.pdf` (regenerado con los campos de `reserva` del contrato v2).
 - [ ] **I3-T4 Chat y confirmación contra n8n** (etapa 3). Conectar la UI al `workflow.json` del Integrante 2
       y validar el flujo consulta → confirmación → escritura con el contrato real.
       Evidencia: capturas `I3-T4_chat.png`, `I3-T4_confirmacion.png`, `I3-T4_evidencia.png`.
 - [ ] **I3-T5 PDF y evidencia** (etapa 4). Recopilar evidencias de las tareas y el comprobante de una reserva
       real. Evidencia: `evidencias/I3-T5_*`.
-- [ ] **I3-T6 Matriz de pruebas** (etapa 5). Casos: consulta, creación, sin confirmación, sin cupo, memoria.
+- [ ] **I3-T6 Matriz de pruebas** (etapa 5). Casos: consulta, creación, sin confirmación, sin cupo, memoria,
+      rechazo/duplicado. Relacionar cada CA del SPEC con su prueba automática (`tests/`) o manual.
       Evidencia: `evidencias/I3-T6_matriz_pruebas.md` con resultado de cada caso.
 - [ ] **I3-T7 Documentación y presentación** (etapa 6). Cerrar PLAN/TASKS/AGENTS, skills propias y
       `Presentacion.pdf`. Evidencia: `Presentacion.pdf` y su fuente en el repo.

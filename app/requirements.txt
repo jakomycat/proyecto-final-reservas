@@ -4,3 +4,5 @@ streamlit>=1.37
 requests>=2.31
 fpdf2>=2.7
 python-dotenv>=1.0
+# Pruebas automáticas (python -m pytest desde la raíz del repo)
+pytest>=8.0

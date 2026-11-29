@@ -1,124 +1,220 @@
-"""Backend simulado para desarrollar la interfaz sin n8n (modo demo).
+"""Backend simulado para desarrollar y demostrar la interfaz sin n8n (modo demo).
 
-NO es la lógica de producción: solo imita el contrato del agente para que el
-Integrante 3 construya y pruebe la UI antes de que el workflow esté listo.
-Replica el contrato de skills/n8n-webhook-reservas/SKILL.md:
-    entrada: sessionId, chatInput, confirmado
-    salida:  {"ok", "output", "respuesta_cruda", "steps", ...}
-
-Mantiene una memoria mínima por sessionId en un diccionario de módulo para
-demostrar el criterio CA-1 (memoria) de forma local.
+NO es la lógica de producción: imita el contrato v2 y las reglas del workflow real
+(n8n/workflow.json) para probar la UI sin Sheets, Calendar ni Gmail:
+    - conversar: extrae datos del texto, "consulta" mesas y reservas en memoria y,
+      cuando tiene todo y hay mesa libre, devuelve una propuesta + evidencia;
+    - confirmar: revalida la propuesta, rechaza choques de 2 h (antiduplicado) y
+      devuelve la reserva con código RES-AAAAMMDD-n.
+El estado vive en memoria del proceso; reiniciar_demo() lo borra.
 """
 
 from __future__ import annotations
 
-import random
 import re
-import string
+from datetime import date, datetime, timedelta
 
-# Mesas de ejemplo (coinciden con la propuesta de SPEC §4.3).
+from cliente import armar_resultado, propuesta_valida
+
+DURACION_MIN = 120
+INICIO_MIN, INICIO_MAX = 14 * 60, 21 * 60  # una reserva empieza entre 14:00 y 21:00
+
+# Mesas de ejemplo con las columnas reales de la hoja Mesas.
 _MESAS = [
-    {"mesa": "Mesa 1", "capacidad": 2, "zona": "ventana"},
-    {"mesa": "Mesa 2", "capacidad": 4, "zona": "interior"},
-    {"mesa": "Mesa 3", "capacidad": 4, "zona": "interior"},
-    {"mesa": "Mesa 4", "capacidad": 6, "zona": "terraza"},
-    {"mesa": "Mesa 5", "capacidad": 6, "zona": "terraza"},
+    {"numero_mesa": 1, "capacidad": 2, "estado_mesa": "Disponible"},
+    {"numero_mesa": 2, "capacidad": 2, "estado_mesa": "Disponible"},
+    {"numero_mesa": 3, "capacidad": 4, "estado_mesa": "Disponible"},
+    {"numero_mesa": 4, "capacidad": 4, "estado_mesa": "Disponible"},
+    {"numero_mesa": 5, "capacidad": 6, "estado_mesa": "Disponible"},
 ]
 
-# Memoria por sesión (solo para la demo local).
-_MEMORIA: dict[str, dict] = {}
+_MEMORIA: dict[str, dict] = {}   # datos recordados por sessionId
+_RESERVAS: list[dict] = []        # "hoja Reservas" de la demo
+_CONTADOR = {"n": 0}
+
+_DIAS = {"lunes": 0, "martes": 1, "miercoles": 2, "miércoles": 2, "jueves": 3,
+         "viernes": 4, "sabado": 5, "sábado": 5, "domingo": 6}
 
 
-def _codigo() -> str:
-    return "RES-" + "".join(random.choice(string.ascii_uppercase + string.digits) for _ in range(4))
+def reiniciar_demo() -> None:
+    _MEMORIA.clear()
+    _RESERVAS.clear()
+    _CONTADOR["n"] = 0
 
 
-def _personas_desde_texto(texto: str) -> int | None:
-    m = re.search(r"(\d+)\s*(persona|personas|pax|comensal)", texto.lower())
+# --------------------------------------------------------------------------- #
+# Extracción simple del texto (en producción la hace el modelo de lenguaje)   #
+# --------------------------------------------------------------------------- #
+def _extraer(texto: str, hoy: date) -> dict:
+    datos = {}
+    bajo = texto.lower()
+
+    m = re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", texto)
     if m:
-        return int(m.group(1))
-    m = re.search(r"\bpara\s+(\d+)\b", texto.lower())
-    return int(m.group(1)) if m else None
+        datos["correo"] = m.group(0).rstrip(".")
+
+    m = (re.search(r"(\d+)\s*(?:personas|persona|pax|comensales)", bajo)
+         or re.search(r"\b(?:para|somos)\s+(\d+)\b", bajo))
+    if m:
+        datos["personas"] = int(m.group(1))
+
+    m = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", texto)
+    if m:
+        datos["fecha"] = m.group(1)
+    elif "pasado mañana" in bajo or "pasado manana" in bajo:
+        datos["fecha"] = (hoy + timedelta(days=2)).isoformat()
+    elif "mañana" in bajo or "manana" in bajo:
+        datos["fecha"] = (hoy + timedelta(days=1)).isoformat()
+    elif re.search(r"\bhoy\b", bajo):
+        datos["fecha"] = hoy.isoformat()
+    else:
+        for nombre_dia, num in _DIAS.items():
+            if re.search(rf"\b{nombre_dia}\b", bajo):
+                dias = (num - hoy.weekday()) % 7 or 7
+                datos["fecha"] = (hoy + timedelta(days=dias)).isoformat()
+                break
+
+    m = re.search(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", texto)
+    if m:
+        datos["hora"] = f"{int(m.group(1)):02d}:{m.group(2)}"
+    else:
+        m = re.search(r"\ba las\s+(\d{1,2})\b", bajo)
+        if m:
+            h = int(m.group(1))
+            h = h + 12 if 1 <= h <= 9 else h  # "a las 8" en un restaurante de tarde = 20:00
+            datos["hora"] = f"{h:02d}:00"
+
+    m = re.search(r"(?i:me llamo|soy|a nombre de)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)",
+                  texto)
+    if m:
+        datos["nombre"] = m.group(1)
+    return datos
 
 
-def _mesas_libres(personas: int) -> list[dict]:
-    # En demo no hay ocupación real: filtra por capacidad.
-    return [m for m in _MESAS if m["capacidad"] >= personas]
+def _minutos(hora: str) -> int:
+    h, m = hora.split(":")
+    return int(h) * 60 + int(m)
 
 
-def responder_demo(session_id: str, mensaje: str, confirmado: bool) -> dict:
-    """Imita la respuesta del agente. Devuelve el mismo dict que enviar_al_agente()."""
+def _ocupada(numero_mesa: int, fecha: str, hora: str) -> bool:
+    inicio = _minutos(hora)
+    for r in _RESERVAS:
+        if r["numero_mesa"] == numero_mesa and r["fecha"] == fecha and r["estado"] != "Cancelada":
+            otro = _minutos(r["hora"])
+            if inicio < otro + DURACION_MIN and inicio + DURACION_MIN > otro:
+                return True
+    return False
+
+
+def _evidencia(fecha: str) -> list[dict]:
+    """Igual que el workflow: herramientas consultadas, sin datos personales."""
+    del_dia = [{"numero_mesa": r["numero_mesa"], "fecha": r["fecha"], "hora": r["hora"],
+                "estado": r["estado"]} for r in _RESERVAS if r["fecha"] == fecha]
+    return [
+        {"herramienta": "Consultar_Mesas", "entrada": None, "resultado": [dict(m) for m in _MESAS]},
+        {"herramienta": "Consultar_Reservas", "entrada": {"fecha": fecha}, "resultado": del_dia},
+    ]
+
+
+# --------------------------------------------------------------------------- #
+# Punto de entrada: mismo resultado que cliente.enviar_al_agente()            #
+# --------------------------------------------------------------------------- #
+def responder_demo(session_id: str, mensaje: str, confirmado: bool,
+                   propuesta: dict | None = None, ahora: datetime | None = None) -> dict:
+    ahora = ahora or datetime.now()
+    peticion = {"sessionId": session_id, "chatInput": mensaje, "confirmado": confirmado}
+    if propuesta is not None:
+        peticion["propuesta"] = propuesta
+
+    if confirmado is True:
+        crudo = _confirmar(session_id, propuesta, ahora)
+    else:
+        crudo = _conversar(session_id, mensaje, ahora)
+    return armar_resultado(peticion, 200, crudo)
+
+
+def _conversar(session_id: str, mensaje: str, ahora: datetime) -> dict:
     mem = _MEMORIA.setdefault(session_id, {})
-    texto_low = mensaje.lower()
+    bajo = mensaje.lower()
 
-    personas = _personas_desde_texto(mensaje)
-    if personas:
-        mem["personas"] = personas
+    if "cómo me llamo" in bajo or "como me llamo" in bajo:
+        texto = (f"Te llamas {mem['nombre']}." if "nombre" in mem
+                 else "Aún no me has dicho tu nombre.")
+        return {"output": texto, "propuesta": None, "evidencia": []}
 
-    # Guardar nombre si el usuario se presenta (para demostrar memoria).
-    m_nombre = re.search(r"(?:me llamo|a nombre de|soy)\s+(\w+)", mensaje, re.IGNORECASE)
-    if m_nombre:
-        mem["nombre"] = m_nombre.group(1)
+    mem.update(_extraer(mensaje, ahora.date()))
 
-    steps = []
+    faltan_consulta = [c for c in ("personas", "fecha", "hora") if c not in mem]
+    if faltan_consulta:
+        texto = ("Hola, soy el asistente de reservas (modo demo). Para revisar disponibilidad "
+                 f"necesito: {', '.join(faltan_consulta)}.")
+        return {"output": texto, "propuesta": None, "evidencia": []}
 
-    # Escritura confirmada.
-    if confirmado:
-        codigo = _codigo()
-        mem["codigo"] = codigo
-        steps = [
-            {"action": "generar_codigo_reserva", "result": codigo},
-            {"action": "crear_reserva", "result": {"fila": 12, "estado": "confirmada"}},
-            {"action": "crear_evento_calendar", "result": {"event_id": "demo_" + codigo.lower()}},
-        ]
-        nombre = mem.get("nombre", "cliente")
-        output = (f"Reserva {codigo} confirmada a nombre de {nombre}. "
-                  f"Evento creado en el calendario. ¡Te esperamos!")
-        return _respuesta(output, confirmado, steps, codigo=codigo)
+    inicio = datetime.fromisoformat(f"{mem['fecha']}T{mem['hora']}")
+    if inicio <= ahora:
+        mem.pop("hora", None)
+        return {"output": "Esa fecha y hora ya pasaron. ¿Qué otra fecha u hora prefieres?",
+                "propuesta": None, "evidencia": []}
+    if not INICIO_MIN <= _minutos(mem["hora"]) <= INICIO_MAX:
+        mem.pop("hora", None)
+        return {"output": "Las reservas pueden empezar entre las 14:00 y las 21:00. ¿Qué hora prefieres?",
+                "propuesta": None, "evidencia": []}
 
-    # Pregunta de memoria ("¿cómo me llamo?").
-    if "cómo me llamo" in texto_low or "como me llamo" in texto_low:
-        if "nombre" in mem:
-            output = f"Me dijiste que te llamas {mem['nombre']}."
-        else:
-            output = "Aún no me has dicho tu nombre."
-        return _respuesta(output, confirmado, steps)
+    evidencia = _evidencia(mem["fecha"])
+    libres = sorted(
+        (m for m in _MESAS
+         if m["estado_mesa"] == "Disponible" and m["capacidad"] >= mem["personas"]
+         and not _ocupada(m["numero_mesa"], mem["fecha"], mem["hora"])),
+        key=lambda m: m["capacidad"],
+    )
+    if not libres:
+        return {"output": (f"No hay mesas libres para {mem['personas']} personas el {mem['fecha']} "
+                           f"a las {mem['hora']}. ¿Quieres probar otro horario?"),
+                "propuesta": None, "evidencia": evidencia}
 
-    # Consulta de disponibilidad (lectura con grounding simulada).
-    if any(p in texto_low for p in ("mesa", "disponib", "reserv", "horario", "hay")):
-        personas = mem.get("personas", personas or 2)
-        libres = _mesas_libres(personas)
-        steps = [{"action": "consultar_disponibilidad",
-                  "input": {"personas": personas},
-                  "result": [m["mesa"] for m in libres]}]
-        if libres:
-            lista = ", ".join(f"{m['mesa']} ({m['zona']})" for m in libres[:3])
-            output = (f"Para {personas} personas hay mesas disponibles: {lista}. "
-                      f"¿Confirmo la reserva? Necesito tu confirmación explícita.")
-        else:
-            output = (f"No hay mesas con capacidad para {personas} personas en ese turno. "
-                      f"¿Quieres probar con otro turno o menos personas?")
-        return _respuesta(output, confirmado, steps)
+    mesa = libres[0]["numero_mesa"]
+    faltan = [c for c in ("nombre", "correo") if c not in mem]
+    if faltan:
+        return {"output": (f"Tengo la mesa {mesa} libre para {mem['personas']} personas el "
+                           f"{mem['fecha']} a las {mem['hora']}. Para preparar la reserva necesito: "
+                           f"{' y '.join(faltan)}."),
+                "propuesta": None, "evidencia": evidencia}
 
-    # Saludo / fallback.
-    output = ("Hola 👋 Soy el agente de reservas del restaurante (modo demo). "
-              "Dime para cuántas personas, qué día y en qué turno quieres reservar "
-              "(turnos: 14:00, 16:00, 18:00, 20:00).")
-    return _respuesta(output, confirmado, steps)
+    propuesta = {"nombre": mem["nombre"], "correo": mem["correo"], "personas": mem["personas"],
+                 "fecha": mem["fecha"], "hora": mem["hora"], "numero_mesa": mesa}
+    texto = (f"Esta es tu reserva:\n\nNombre: {mem['nombre']}\nCorreo: {mem['correo']}\n"
+             f"Personas: {mem['personas']}\nFecha: {mem['fecha']}\nHora: {mem['hora']}\n"
+             f"Mesa: {mesa}\n\nRevisa los datos y confírmala.")
+    return {"output": texto, "propuesta": propuesta, "evidencia": evidencia}
 
 
-def _respuesta(output: str, confirmado: bool, steps: list, codigo: str | None = None) -> dict:
-    cruda = [{"output": output}]
-    if steps:
-        cruda[0]["intermediateSteps"] = steps
-    res = {
-        "ok": True,
-        "peticion": {"sessionId": "(demo)", "chatInput": "(demo)", "confirmado": confirmado},
-        "status": 200,
-        "respuesta_cruda": cruda,
-        "steps": steps or None,
-        "output": output,
-    }
-    if codigo:
-        res["codigo"] = codigo
-    return res
+def _confirmar(session_id: str, p: dict | None, ahora: datetime) -> dict:
+    """Mismos rechazos y mensajes que la rama de confirmación del workflow."""
+    if not p:
+        return {"output": "No se recibieron los datos de la reserva."}
+    if not propuesta_valida(p):
+        return {"output": "Los datos de la reserva son invalidos."}
+    if datetime.fromisoformat(f"{p['fecha']}T{p['hora']}") <= ahora:
+        return {"output": "La fecha u hora de la reserva no es valida."}
+    mesa = next((m for m in _MESAS if m["numero_mesa"] == p["numero_mesa"]), None)
+    if mesa is None:
+        return {"output": "No se pudo identificar la mesa."}
+    if mesa["estado_mesa"] != "Disponible":
+        return {"output": "La mesa no esta disponible."}
+    if mesa["capacidad"] < p["personas"]:
+        return {"output": "La mesa no tiene capacidad suficiente."}
+    if not INICIO_MIN <= _minutos(p["hora"]) <= INICIO_MAX:
+        return {"output": "Horario fuera del servicio del restaurante."}
+    if _ocupada(p["numero_mesa"], p["fecha"], p["hora"]):
+        return {"output": "La mesa ya tiene una reserva en ese horario."}
+
+    _CONTADOR["n"] += 1
+    codigo = f"RES-{p['fecha'].replace('-', '')}-{_CONTADOR['n']}"
+    reserva = dict(p, codigo=codigo, estado="Confirmada", calendar_event_id=f"demo-evento-{_CONTADOR['n']}",
+                   estado_calendar="Creado", estado_correo="Enviado", session_id=session_id)
+    _RESERVAS.append(reserva)
+    _MEMORIA.pop(session_id, None)
+    texto = (f"Tu reserva ha sido confirmada correctamente (modo demo).\n\nCodigo: {codigo}\n"
+             f"Fecha: {p['fecha']}\nHora: {p['hora']}\nMesa: {p['numero_mesa']}\n"
+             f"Personas: {p['personas']}")
+    return {"output": texto, "reserva": {k: v for k, v in reserva.items() if k != "session_id"}}

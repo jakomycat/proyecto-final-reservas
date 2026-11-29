@@ -57,6 +57,7 @@ Variables: ver [`app/.env.example`](app/.env.example). El ID del calendario se d
 | `n8n/pruebas/` | workflows de prueba de infraestructura (no son parte del agente) |
 | `skills/` | fichas reutilizables con el conocimiento propio del proyecto |
 | `scripts/` | verificación del entorno, del contrato y de secretos |
+| `tests/` | pruebas automáticas del cliente: contrato v2, modo demo, PDF e interfaz (`python -m pytest -v`) |
 | `evidencias/` | evidencia de cierre de cada tarea de `TASKS.md` |
 | `.devcontainer/` | definición del Codespace (Docker Compose: `dev` + `n8n`) |
 | `Presentacion.pdf` | presentación final y su archivo fuente |
