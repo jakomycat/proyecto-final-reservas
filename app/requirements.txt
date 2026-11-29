@@ -1,6 +1,6 @@
 # Dependencias del cliente Streamlit (Integrante 3).
 # El Codespace las instala al crearse (postCreateCommand).
-streamlit>=1.37
+streamlit>=1.40,<1.56
 requests>=2.31
 fpdf2>=2.7
 python-dotenv>=1.0

@@ -4,7 +4,6 @@
 port = 8501
 # Escuchar en todas las interfaces del contenedor para que el reenvío de
 # puertos de Codespaces lo encuentre.
-address = "0.0.0.0"
 headless = true
 # Si st.file_uploader falla con "403" detrás del proxy de Codespaces,
 # descomentar estas dos líneas:
