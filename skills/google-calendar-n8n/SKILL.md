@@ -30,6 +30,15 @@
 - el filtro por `fecha` no encuentra las reservas del día y una mesa ocupada parece libre;
 - `hora` llega como `7:00 p. m.` y la verificación rechaza todo.
 
+**Lecciones de la integración** (configuración de los nodos de Sheets):
+- Al cambiar el documento o la pestaña de un nodo de Sheets, n8n reinicia el mapeo de columnas. `Registrar_Reserva` debe
+  quedar en *Map Automatically* con *Handling extra fields in input → Ignore Them* (si no, crea una columna `disponible`
+  o falla con "At least one value has to be added under 'Values to Send'"). `Actualizar_Reserva` queda en
+  *Map Each Column Manually*, buscando por `codigo`, con solo 4 columnas: `codigo`, `calendar_event_id`,
+  `estado_calendar` y `estado_correo`.
+- Un día sin reservas hace que `Consultar_Reservas` no devuelva filas. El prompt (regla 12) y la descripción de la
+  herramienta indican que eso significa "todas las mesas operativas libres", no un fallo.
+
 ## Fechas: siempre ISO 8601 con desfase de Colombia
 
 ```text

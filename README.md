@@ -58,19 +58,37 @@ Variables: ver [`app/.env.example`](app/.env.example). El ID del calendario se d
 | `skills/` | fichas reutilizables con el conocimiento propio del proyecto |
 | `scripts/` | verificación del entorno, del contrato y de secretos |
 | `tests/` | pruebas automáticas del cliente: contrato v2, modo demo, PDF e interfaz (`python -m pytest -v`) |
-| `evidencias/` | evidencia de cierre de cada tarea de `TASKS.md` |
+| `evidencias/` | comprobante PDF de ejemplo (la evidencia de cada tarea está descrita en `TASKS.md`) |
+| `pytest.ini` | configuración de las pruebas (`python -m pytest -v` desde la raíz) |
 | `.devcontainer/` | definición del Codespace (Docker Compose: `dev` + `n8n`) |
 | `Presentacion.pdf` | presentación final y su archivo fuente |
+
+## Guion de la demostración (10 minutos)
+
+Antes de empezar: Codespace abierto, n8n con `WF_01_Agente_Reservas` publicado (y el simulado desactivado),
+`streamlit run app/app.py` corriendo, y en otras pestañas la hoja, el calendario "Reservas Restaurante" y el correo.
+
+| Min | Paso del enunciado | Qué se hace | Qué se muestra |
+| --- | --- | --- | --- |
+| 0–2 | 1. Memoria y cambio de sesión | Escribir *"Hola, me llamo Ana y somos 2"* y luego *"¿Cómo me llamo?"*; pulsar **Nueva conversación** y repetir la pregunta | La misma sesión recuerda el nombre; la nueva no |
+| 2–4 | 2. Consulta real | *"¿Hay mesa para 2 el próximo viernes a las 19:00?"* | Respuesta basada en la hoja; panel de evidencia con `Consultar_Mesas` y `Consultar_Reservas` |
+| 4–6 | 3. Escritura sin confirmación | Dar nombre y correo; con la propuesta en pantalla, pulsar **Confirmar reserva** sin la casilla | Aviso "No se envió nada"; la hoja no cambia |
+| 6–8 | 3. Escritura con confirmación | Marcar la casilla y confirmar | Fila nueva en `Reservas` con `calendar_event_id`, `Creado` y `Enviado` |
+| 8–9 | 4. Integración diferenciadora | Abrir Calendar y el correo | Evento de 2 h en "Reservas Restaurante" y correo de confirmación |
+| 9–10 | 5. Artefacto final | **Descargar comprobante (PDF)** | PDF con el código `RES-AAAAMMDD-n` generado en el cliente |
+
+Si queda tiempo: repetir la confirmación para mostrar el rechazo por duplicado (CA-10), o pedir mesa para 8 (CA-9).
 
 ## Equipo
 
 | Integrante | Rol | Entregables |
 | --- | --- | --- |
-| Integrante 1 | Infraestructura e integración | Codespace, repositorio, Google Cloud/Calendar, integración final |
-| Integrante 2 | Workflow y agente en n8n | Google Sheets, `workflow.json`, agente, herramientas y memoria |
-| Integrante 3 | Interfaz, SDD y documentación | `app.py`, comprobante PDF, SPEC/PLAN/TASKS, matriz de pruebas, presentación |
+| Jacobo Chalarca Vásquez ([@jakomycat](https://github.com/jakomycat)) | Infraestructura e integración | Codespace, repositorio, Google Cloud, Calendar y Gmail, integración y pruebas automáticas |
+| Juan Eduardo Paez Galviz ([@Juanedu8](https://github.com/Juanedu8)) | Workflow y agente en n8n | Google Sheets, `workflow.json`, agente, herramientas, memoria y rama de confirmación |
+| David Henao Rojas ([@dahenaor-source](https://github.com/dahenaor-source)) | Interfaz, SDD y documentación | `app.py`, comprobante PDF, SPEC, matriz de pruebas, presentación |
 
 ## Enlaces
 
-- Demostración: *(por completar)*
-- Presentación: [`Presentacion.pdf`](Presentacion.pdf) *(por completar)*
+- Repositorio: <https://github.com/jakomycat/proyecto-final-reservas>
+- Demostración: en vivo durante la sustentación, con el guion de arriba.
+- Presentación: [`Presentacion.pdf`](Presentacion.pdf) y su archivo fuente en la raíz del repo.

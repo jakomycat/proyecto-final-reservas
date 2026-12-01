@@ -1,19 +1,15 @@
 # Evidencias
 
-Cada tarea de `TASKS.md` que se marca `[x]` apunta a un archivo aquí.
+La evidencia de cierre de cada tarea está descrita en `TASKS.md` y es verificable dentro del repo:
 
-**Nombre:** `<tarea>_<descripcion>.<ext>`, por ejemplo:
+- **Comandos** que cualquiera puede repetir en el Codespace (`bash scripts/verificar_entorno.sh`,
+  `bash scripts/revisar_secretos.sh`, `python scripts/probar_contrato.py ...`).
+- **Pruebas automáticas** de `tests/` (`python -m pytest -v`), que también corren en GitHub Actions en cada PR.
+- **Nodos** de `n8n/workflow.json` y la pestaña *Executions* de n8n.
+- La **matriz de verificación** de `SPEC.md` §6, que relaciona cada criterio de aceptación con su prueba.
 
-- `I1-T2_docker_compose_ps.txt`
-- `I1-T3_verificar_entorno.txt`
-- `I1-T7_contrato.json`
-- `I2-T4_ejecucion_consultar_disponibilidad.png`
-- `I3-T6_comprobante_RES-A7X9.pdf`
+En esta carpeta queda solo el artefacto de ejemplo:
 
-**Guardar la salida de un comando:**
-
-```bash
-bash scripts/verificar_entorno.sh > evidencias/I1-T3_verificar_entorno.txt 2>&1
-```
-
-**Capturas:** sin claves, Client Secret ni tokens visibles. Los correos de clientes de prueba se pueden dejar si son inventados.
+| Archivo | Qué es |
+| --- | --- |
+| `I3-T3_comprobante.pdf` | Comprobante generado por `app/comprobante.py` con datos ficticios |
