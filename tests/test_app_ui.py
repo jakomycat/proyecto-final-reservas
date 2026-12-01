@@ -5,6 +5,7 @@ intento de confirmar sin marcar la casilla (no escribe), confirmación (comproba
 rechazo honesto y nueva conversación.
 """
 
+import socket
 from datetime import date, timedelta
 
 import pytest
@@ -88,3 +89,33 @@ def test_nueva_conversacion_reinicia_sesion(app):
     assert app.session_state["session_id"] != sesion_anterior
     assert app.session_state["propuesta_pendiente"] is None
     assert "Escribe tu solicitud" in textos(app.info)
+
+
+@pytest.fixture
+def app_sin_demo(monkeypatch):
+    """App conectada a una URL donde no escucha nadie (n8n apagado)."""
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        puerto_libre = s.getsockname()[1]
+    url = f"http://127.0.0.1:{puerto_libre}/webhook/agente-reservas"
+    monkeypatch.setenv("MODO_DEMO", "0")
+    monkeypatch.setenv("N8N_CHAT_URL", url)
+    at = AppTest.from_file("../app/app.py", default_timeout=30)
+    at.run()
+    return at, url
+
+
+def test_url_viene_de_la_variable_de_entorno(app_sin_demo):
+    at, url = app_sin_demo
+    assert at.text_input[0].value == url  # barra lateral, nunca escrita fija en el código
+    assert "conectado a n8n" in textos(at.caption)
+
+
+def test_error_de_conexion_en_espanol_sin_propuesta(app_sin_demo):
+    at, _ = app_sin_demo
+    at.chat_input[0].set_value("Hola").run()
+    assert not at.exception
+    respuesta = at.session_state["mensajes"][-1]["texto"]
+    assert respuesta.startswith("⚠️") and "No se pudo conectar" in respuesta
+    assert at.session_state["propuesta_pendiente"] is None
+    assert len(at.checkbox) == 0  # sin propuesta no hay formulario de confirmación

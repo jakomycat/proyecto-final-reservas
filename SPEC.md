@@ -102,25 +102,48 @@ tengan en `Reservas`, el mismo día, otra reserva no cancelada de la misma mesa 
 
 ## 5. Criterios de aceptación (medibles: pasan o no pasan)
 
-- [ ] **CA-1 Memoria.** Mismo `sessionId` en dos mensajes: el segundo usa información del primero; `sessionId`
-      nuevo: no. Evidencia: `python scripts/probar_contrato.py --memoria`.
-- [ ] **CA-2 Sin confirmación no escribe.** Una petición con `propuesta` pero `confirmado = false` no crea fila,
-      evento ni correo. Evidencia: `probar_contrato.py --propuesta` sin `--confirmado` + captura de Sheets sin cambios.
-- [ ] **CA-3 Confirmación escribe una vez.** Una confirmación válida crea 1 fila con código `RES-AAAAMMDD-n`,
-      1 evento a la hora correcta, envía 1 correo y guarda `calendar_event_id` en la fila; la respuesta trae
-      `reserva`. Evidencia: captura de Sheets + Calendar + correo.
-- [ ] **CA-4 Grounding visible.** La UI muestra, para cada respuesta, las herramientas consultadas (`evidencia`)
+`[x]` = implementado y cubierto por una prueba automática que pasa (`python -m pytest -v`, también en GitHub Actions).
+La verificación contra el sistema real (n8n + Google) de cada criterio está en la matriz del §6.
+
+- [x] **CA-1 Memoria.** Mismo `sessionId` en dos mensajes: el segundo usa información del primero; `sessionId`
+      nuevo: no.
+- [x] **CA-2 Sin confirmación no escribe.** Una petición con `propuesta` pero `confirmado = false` no crea fila,
+      evento ni correo.
+- [x] **CA-3 Confirmación escribe una vez.** Una confirmación válida crea 1 fila con código `RES-AAAAMMDD-n`,
+      1 evento a la hora correcta, envía 1 correo y guarda `calendar_event_id` en la fila; la respuesta trae `reserva`.
+- [x] **CA-4 Grounding visible.** La UI muestra, para cada respuesta, las herramientas consultadas (`evidencia`)
       y la respuesta cruda. La evidencia no contiene nombres ni correos de otros clientes.
-      Evidencia: captura `evidencias/I3-*_evidencia.png`.
-- [ ] **CA-5 Confirmación en la UI.** El formulario de confirmación solo aparece cuando la respuesta trae
+- [x] **CA-5 Confirmación en la UI.** El formulario de confirmación solo aparece cuando la respuesta trae
       `propuesta`, muestra sus datos sin permitir editarlos, y la petición con `confirmado = true` solo sale al
-      marcar la casilla y pulsar el botón. Evidencia: captura + `pytest`.
-- [ ] **CA-6 Estados en español.** La interfaz muestra estados vacío, cargando y error en español.
-- [ ] **CA-7 Comprobante PDF.** Tras una reserva confirmada, la app genera y descarga un PDF con el código y
-      los datos de `reserva` (generación en el cliente). Evidencia: `evidencias/I3-*_comprobante.pdf`.
-- [ ] **CA-8 Cero secretos.** `bash scripts/revisar_secretos.sh` imprime OK; la URL del webhook solo viene de
+      marcar la casilla y pulsar el botón.
+- [x] **CA-6 Estados en español.** La interfaz muestra estados vacío, cargando y error en español.
+- [x] **CA-7 Comprobante PDF.** Tras una reserva confirmada, la app genera y descarga un PDF con el código y
+      los datos de `reserva` (generación en el cliente).
+- [x] **CA-8 Cero secretos.** `bash scripts/revisar_secretos.sh` imprime OK; la URL del webhook solo viene de
       variable de entorno o de la barra lateral, nunca escrita fija en el código.
-- [ ] **CA-9 Sin cupo.** Si no hay mesa libre para la fecha/hora/personas, el agente lo indica y no envía
-      `propuesta`. Evidencia: ejecución del contrato.
-- [ ] **CA-10 Rechazo honesto.** Si la confirmación se rechaza (mesa ocupada, datos inválidos, duplicado), la UI
-      muestra el motivo como error y **no** muestra "confirmada" ni genera PDF. Evidencia: `pytest` + captura.
+- [x] **CA-9 Sin cupo.** Si no hay mesa libre para la fecha/hora/personas, el agente lo indica y no envía
+      `propuesta`.
+- [x] **CA-10 Rechazo honesto.** Si la confirmación se rechaza (mesa ocupada, datos inválidos, duplicado), la UI
+      muestra el motivo como error y **no** muestra "confirmada" ni genera PDF.
+
+## 6. Matriz de verificación
+
+Las pruebas automáticas usan el backend demo (`app/demo_backend.py`), que reproduce las reglas y mensajes del workflow,
+y un n8n simulado por HTTP. La columna "Sistema real" es el paso con n8n y Google que se repite en el ensayo de la demo
+(comandos en `n8n/README.md#prueba-punta-a-punta`).
+
+| CA | Prueba automática (`tests/`) | Sistema real (n8n + Google) |
+| --- | --- | --- |
+| CA-1 Memoria | `test_demo_backend.py::test_recuerda_datos_entre_mensajes_de_la_misma_sesion`, `test_app_ui.py::test_nueva_conversacion_reinicia_sesion` | `python scripts/probar_contrato.py --memoria`: el turno 2 recuerda el nombre, el 3 (sesión nueva) no |
+| CA-2 Sin confirmación no escribe | `test_demo_backend.py::test_mensaje_con_propuesta_pero_sin_confirmar_no_escribe`, `test_app_ui.py::test_flujo_completo_de_reserva` (paso 2) | `probar_contrato.py --propuesta` sin `--confirmado`; la hoja `Reservas` no cambia |
+| CA-3 Confirmación escribe una vez | `test_cliente.py::test_confirmar_envia_propuesta_y_devuelve_reserva`, `test_demo_backend.py::test_confirmar_registra_con_codigo_del_workflow`, `::test_confirmacion_repetida_se_rechaza` | Confirmar desde la UI: fila con `calendar_event_id`, `Creado`, `Enviado`; evento de 2 h; correo recibido. Verificado el 28-nov-2026 |
+| CA-4 Grounding visible | `test_cliente.py::test_conversar_devuelve_propuesta_y_evidencia`, `test_demo_backend.py::test_evidencia_no_expone_datos_de_otros_clientes`, `test_app_ui.py::test_flujo_completo_de_reserva` (tablas del panel) | Panel de evidencia con `Consultar_Mesas` y `Consultar_Reservas` tras una consulta |
+| CA-5 Confirmación en la UI | `test_cliente.py::test_propuesta_mal_formada_no_se_ofrece`, `test_app_ui.py::test_flujo_completo_de_reserva` | Pulsar *Confirmar reserva* sin la casilla: aviso "No se envió nada" |
+| CA-6 Estados en español | `test_app_ui.py::test_estado_vacio_en_espanol`, `::test_error_de_conexion_en_espanol_sin_propuesta`; carga: `st.spinner` en `app.py` | Detener n8n y escribir: aparece el error en español |
+| CA-7 Comprobante PDF | `test_comprobante.py` (4 pruebas), `test_app_ui.py::test_flujo_completo_de_reserva` | Descargar el PDF tras confirmar: código, mesa y franja de 2 h |
+| CA-8 Cero secretos | `test_app_ui.py::test_url_viene_de_la_variable_de_entorno`; job `secretos` de GitHub Actions | `bash scripts/revisar_secretos.sh` → OK |
+| CA-9 Sin cupo | `test_demo_backend.py::test_sin_cupo_no_hay_propuesta`, `::test_fuera_de_horario_no_propone` | Pedir mesa para 8 personas: no hay propuesta (la mesa más grande es para 6) |
+| CA-10 Rechazo honesto | `test_cliente.py::test_rechazo_no_se_trata_como_reserva`, `test_demo_backend.py::test_confirmar_revalida_igual_que_n8n`, `test_app_ui.py::test_rechazo_se_muestra_como_error_sin_comprobante` | Repetir la misma confirmación: "La mesa ya tiene una reserva en ese horario." sin PDF |
+
+Errores de integración cubiertos además por `test_cliente.py`: 404 (workflow sin publicar o `/webhook-test/`), 500
+(error dentro del workflow), 200 sin `output` y n8n inalcanzable.

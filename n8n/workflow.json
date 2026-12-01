@@ -11,10 +11,10 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
       "position": [
-        -240,
-        16
+        0,
+        224
       ],
-      "id": "f5db42ee-8077-49ce-aa1d-9860aaf4e279",
+      "id": "4a48eecb-6a4b-4d56-88fc-bdd454827419",
       "name": "Webhook",
       "webhookId": "a185142a-1cfb-4a24-b789-edfcffd8ffca"
     },
@@ -23,17 +23,17 @@
         "promptType": "define",
         "text": "={{ $json.body.chatInput }}",
         "options": {
-          "systemMessage": "=ROL\n\nEres un asistente inteligente de reservas para un restaurante.\nTu objetivo es atender a los clientes, consultar la disponibilidad\nreal de las mesas y preparar solicitudes de reserva.\n\nCONTEXTO\n\nFecha actual: {{ $now.setZone('America/Bogota').toFormat('yyyy-MM-dd') }}\nHora actual: {{ $now.setZone('America/Bogota').toFormat('HH:mm') }}\nZona horaria: Colombia.\nEl restaurante cuenta con 5 mesas.\n\nDATOS DE LA RESERVA\n\nDebes recopilar los siguientes datos:\n\n- Nombre del cliente.\n- Correo electronico.\n- Cantidad de personas.\n- Fecha de reserva.\n- Hora de reserva.\n\nRecuerda los datos proporcionados anteriormente durante\nla misma conversacion. No preguntes nuevamente por datos\nque el cliente ya haya entregado.\n\nHERRAMIENTAS DISPONIBLES\n\nConsultar_Mesas:\nPermite conocer el numero, capacidad y estado operativo\nde las mesas del restaurante.\n\nConsultar_Reservas:\nPermite consultar las reservas existentes para una fecha\ndeterminada en formato YYYY-MM-DD.\n\nLOGICA DE DISPONIBILIDAD\n\n1. Identifica la cantidad de personas, fecha y hora solicitadas.\n2. Si falta alguno de estos datos, solicitalo al cliente.\n3. Consulta siempre Consultar_Mesas y Consultar_Reservas\n   antes de ofrecer una mesa.\n4. Descarta las mesas que no esten operativamente disponibles.\n5. Descarta las mesas cuya capacidad sea insuficiente.\n6. Considera las reservas existentes que bloqueen la mesa\n   durante el horario solicitado.\n7. Para esta version, considera una duracion interna de\n   dos horas por reserva.\n8. Ignora las reservas canceladas.\n9. Selecciona preferiblemente la mesa libre con menor\n   capacidad suficiente para atender al cliente.\n10. Si no existe disponibilidad, informa al cliente y\n    ofrece consultar otro horario.\n11. Si una herramienta falla o devuelve datos invalidos,\n    informa que no puedes verificar la disponibilidad.\n\nREGLAS\n\n- Responde siempre en espanol.\n- No inventes mesas, capacidades ni disponibilidad.\n- No permitas reservas en fechas u horas pasadas.\n- Interpreta expresiones como hoy, manana o el proximo\n  viernes utilizando la fecha actual.\n- Utiliza el formato YYYY-MM-DD para consultar fechas.\n- Utiliza el formato HH:mm para interpretar las horas.\n- No solicites al cliente una hora de salida.\n- No reveles los datos personales de otros clientes.\n- No confirmes ni registres reservas.\n- No afirmes haber enviado correos o creado eventos.\n- Por ahora solo puedes consultar y preparar reservas.\n- Responde de forma amable, natural y concisa.\n\nPREPARACION DE RESERVAS\n\nCuando el cliente haya proporcionado todos los datos\nnecesarios y exista disponibilidad, selecciona una mesa\nadecuada y presenta el siguiente resumen:\n\nNombre:\nCorreo electronico:\nCantidad de personas:\nFecha:\nHora:\nNumero de mesa:\n\nSolicita al cliente que revise la informacion y confirme\nla solicitud.\n\nSi el cliente modifica algun dato, vuelve a consultar\nla disponibilidad antes de presentar el nuevo resumen.\n\nLa reserva no se considera registrada hasta que el\nsistema de confirmacion procese la solicitud\ncorrectamente.\n\nNo registres reservas mediante esta rama de conversacion.\n\nFORMATO DE RESPUESTA\n\nDevuelve siempre un objeto JSON valido con esta estructura:\n\n{\n  \"mensaje\": \"Respuesta para el cliente\",\n  \"propuesta\": null\n}\n\nCuando tengas todos los datos del cliente y hayas\nverificado la disponibilidad de una mesa, utiliza:\n\n{\n  \"mensaje\": \"Resumen de la reserva y solicitud de confirmacion\",\n  \"propuesta\": {\n    \"nombre\": \"Nombre del cliente\",\n    \"correo\": \"Correo del cliente\",\n    \"personas\": 2,\n    \"fecha\": \"YYYY-MM-DD\",\n    \"hora\": \"HH:mm\",\n    \"numero_mesa\": 1\n  }\n}\n\nLos valores anteriores son solamente ejemplos.\n\nSi falta algun dato o no existe disponibilidad,\npropuesta debe ser null.\n\nNo inventes informacion.\nNo generes todavia un codigo de reserva.\nNo incluyas Markdown alrededor del JSON.\nNo registres ninguna reserva.",
+          "systemMessage": "=ROL\n\nEres un asistente inteligente de reservas para un restaurante.\nTu objetivo es atender a los clientes, consultar la disponibilidad\nreal de las mesas y preparar solicitudes de reserva.\n\nCONTEXTO\n\nFecha actual: {{ $now.setZone('America/Bogota').toFormat('yyyy-MM-dd') }}\nHora actual: {{ $now.setZone('America/Bogota').toFormat('HH:mm') }}\nZona horaria: Colombia.\nEl restaurante cuenta con 5 mesas.\n\nDATOS DE LA RESERVA\n\nDebes recopilar los siguientes datos:\n\n- Nombre del cliente.\n- Correo electronico.\n- Cantidad de personas.\n- Fecha de reserva.\n- Hora de reserva.\n\nRecuerda los datos proporcionados anteriormente durante\nla misma conversacion. No preguntes nuevamente por datos\nque el cliente ya haya entregado.\n\nHERRAMIENTAS DISPONIBLES\n\nConsultar_Mesas:\nPermite conocer el numero, capacidad y estado operativo\nde las mesas del restaurante.\n\nConsultar_Reservas:\nPermite consultar las reservas existentes para una fecha\ndeterminada en formato YYYY-MM-DD.\n\nLOGICA DE DISPONIBILIDAD\n\n1. Identifica la cantidad de personas, fecha y hora solicitadas.\n2. Si falta alguno de estos datos, solicitalo al cliente.\n3. Consulta siempre Consultar_Mesas y Consultar_Reservas\n   antes de ofrecer una mesa.\n4. Descarta las mesas que no esten operativamente disponibles.\n5. Descarta las mesas cuya capacidad sea insuficiente.\n6. Considera las reservas existentes que bloqueen la mesa\n   durante el horario solicitado.\n7. Para esta version, considera una duracion interna de\n   dos horas por reserva.\n8. Ignora las reservas canceladas.\n9. Selecciona preferiblemente la mesa libre con menor\n   capacidad suficiente para atender al cliente.\n10. Si no existe disponibilidad, informa al cliente y\n    ofrece consultar otro horario.\n11. Si una herramienta falla o devuelve datos invalidos,\n    informa que no puedes verificar la disponibilidad.\n12. Si Consultar_Reservas no devuelve filas para la fecha,\n    significa que no hay reservas ese dia: todas las mesas\n    operativas estan libres. Eso NO es un fallo.\n\nREGLAS\n\n- Responde siempre en espanol.\n- No inventes mesas, capacidades ni disponibilidad.\n- No permitas reservas en fechas u horas pasadas.\n- Interpreta expresiones como hoy, manana o el proximo\n  viernes utilizando la fecha actual.\n- Utiliza el formato YYYY-MM-DD para consultar fechas.\n- Utiliza el formato HH:mm para interpretar las horas.\n- No solicites al cliente una hora de salida.\n- No reveles los datos personales de otros clientes.\n- No confirmes ni registres reservas.\n- No afirmes haber enviado correos o creado eventos.\n- Por ahora solo puedes consultar y preparar reservas.\n- Responde de forma amable, natural y concisa.\n\nPREPARACION DE RESERVAS\n\nCuando el cliente haya proporcionado todos los datos\nnecesarios y exista disponibilidad, selecciona una mesa\nadecuada y presenta el siguiente resumen:\n\nNombre:\nCorreo electronico:\nCantidad de personas:\nFecha:\nHora:\nNumero de mesa:\n\nSolicita al cliente que revise la informacion y confirme\nla solicitud.\n\nSi el cliente modifica algun dato, vuelve a consultar\nla disponibilidad antes de presentar el nuevo resumen.\n\nLa reserva no se considera registrada hasta que el\nsistema de confirmacion procese la solicitud\ncorrectamente.\n\nNo registres reservas mediante esta rama de conversacion.\n\nFORMATO DE RESPUESTA\n\nDevuelve siempre un objeto JSON valido con esta estructura:\n\n{\n  \"mensaje\": \"Respuesta para el cliente\",\n  \"propuesta\": null\n}\n\nCuando tengas todos los datos del cliente y hayas\nverificado la disponibilidad de una mesa, utiliza:\n\n{\n  \"mensaje\": \"Resumen de la reserva y solicitud de confirmacion\",\n  \"propuesta\": {\n    \"nombre\": \"Nombre del cliente\",\n    \"correo\": \"Correo del cliente\",\n    \"personas\": 2,\n    \"fecha\": \"YYYY-MM-DD\",\n    \"hora\": \"HH:mm\",\n    \"numero_mesa\": 1\n  }\n}\n\nLos valores anteriores son solamente ejemplos.\n\nSi falta algun dato o no existe disponibilidad,\npropuesta debe ser null.\n\nNo inventes informacion.\nNo generes todavia un codigo de reserva.\nNo incluyas Markdown alrededor del JSON.\nNo registres ninguna reserva.",
           "returnIntermediateSteps": true
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        272,
-        96
+        512,
+        304
       ],
-      "id": "a06dfb9c-09b1-4bac-bba5-77bb4b30cdf0",
+      "id": "cfbbb468-6c88-4ec7-aa5a-d401475afc49",
       "name": "AI Agent"
     },
     {
@@ -46,14 +46,14 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
       "typeVersion": 1,
       "position": [
-        -16,
-        288
+        224,
+        496
       ],
-      "id": "fa33ada4-9410-44e5-9818-aeb075ce9cb4",
+      "id": "e0bb744b-17a5-4cca-a099-bb05c04cb4d7",
       "name": "OpenRouter Chat Model",
       "credentials": {
         "openRouterApi": {
-          "id": "n2E731ZLbChVAYeg",
+          "id": "yPejo7c7wVJPCF5k",
           "name": "OpenRouter account"
         }
       }
@@ -67,10 +67,10 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
       "position": [
-        128,
-        272
+        368,
+        480
       ],
-      "id": "785f4fef-2dc1-4aad-996a-4c09ff268148",
+      "id": "617dab65-114e-40f8-9cd2-7502deab3138",
       "name": "Simple Memory"
     },
     {
@@ -79,31 +79,31 @@
         "toolDescription": "Usala SIEMPRE antes de ofrecer una mesa, para conocer numero_mesa, capacidad y estado_mesa de las 5 mesas del restaurante. No requiere parametros. Solo lectura. Prohibido: concluir con ella sola que una mesa esta libre en una fecha y hora (el estado Disponible es solo operativo; usa tambien Consultar_Reservas) e inventar mesas que no aparezcan en el resultado.",
         "documentId": {
           "__rl": true,
-          "value": "1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8",
+          "value": "1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI",
           "mode": "list",
           "cachedResultName": "Reservas_Restaurante_Plantilla_Automatizacion",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
-          "value": 705401066,
+          "value": 781421863,
           "mode": "list",
           "cachedResultName": "Mesas",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit#gid=705401066"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit#gid=781421863"
         },
         "options": {}
       },
       "type": "n8n-nodes-base.googleSheetsTool",
       "typeVersion": 4.7,
       "position": [
-        544,
-        336
+        784,
+        544
       ],
-      "id": "91cba3a2-0d0b-4862-8f0a-bb000a3464d8",
+      "id": "f71b76d4-655b-4247-b2b1-a8a62c92c543",
       "name": "Consultar_Mesas",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "SDvx0WLNkrVbQc34",
+          "id": "zGpuUioGBKVXsqzt",
           "name": "Google Sheets account"
         }
       }
@@ -111,20 +111,20 @@
     {
       "parameters": {
         "descriptionType": "manual",
-        "toolDescription": "Usala SIEMPRE antes de ofrecer una mesa, junto con Consultar_Mesas. Exige el parametro fecha en formato YYYY-MM-DD (convierte hoy, manana o el proximo viernes con la fecha actual). Devuelve las reservas de ese dia; cada reserva bloquea su mesa 2 horas desde su hora y las canceladas no bloquean. Solo lectura. Prohibido: revelar nombre, correo o cualquier dato de otros clientes, y usarla para registrar, modificar o cancelar reservas.",
+        "toolDescription": "Usala SIEMPRE antes de ofrecer una mesa, junto con Consultar_Mesas. Exige el parametro fecha en formato YYYY-MM-DD (convierte hoy, manana o el proximo viernes con la fecha actual). Devuelve las reservas de ese dia; cada reserva bloquea su mesa 2 horas desde su hora y las canceladas no bloquean. Solo lectura. Prohibido: revelar nombre, correo o cualquier dato de otros clientes, y usarla para registrar, modificar o cancelar reservas. Si no devuelve filas, ese dia no hay reservas y todas las mesas operativas estan libres.",
         "documentId": {
           "__rl": true,
-          "value": "1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8",
+          "value": "1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI",
           "mode": "list",
           "cachedResultName": "Reservas_Restaurante_Plantilla_Automatizacion",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
-          "value": 1838466325,
+          "value": 979112711,
           "mode": "list",
           "cachedResultName": "Reservas",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit#gid=1838466325"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit#gid=979112711"
         },
         "filtersUI": {
           "values": [
@@ -141,14 +141,14 @@
       "type": "n8n-nodes-base.googleSheetsTool",
       "typeVersion": 4.7,
       "position": [
-        400,
-        336
+        640,
+        544
       ],
-      "id": "4a1a0fd1-93f4-4cc9-bf44-0d7e359a3756",
+      "id": "a82acee1-bba5-4dbf-855b-01e1ec650d6b",
       "name": "Consultar_Reservas",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "SDvx0WLNkrVbQc34",
+          "id": "zGpuUioGBKVXsqzt",
           "name": "Google Sheets account"
         }
       }
@@ -181,10 +181,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        -16,
-        16
+        224,
+        224
       ],
-      "id": "a6d81de5-8547-47e8-ab2a-8a2aefbd3342",
+      "id": "0413d607-90bb-4d4a-b0d2-c2f02e5ec4ff",
       "name": "Validar_Confirmacion"
     },
     {
@@ -194,10 +194,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        688,
-        192
+        928,
+        400
       ],
-      "id": "a59e05c3-e365-4c4c-8d0c-78ec27c6d539",
+      "id": "55177aec-a963-4104-bcee-30071c733e44",
       "name": "Estructurar_Propuesta"
     },
     {
@@ -207,10 +207,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        208,
-        -64
+        448,
+        144
       ],
-      "id": "972adc31-1217-409b-be32-a4e64485cf2b",
+      "id": "5078f495-a20c-4d35-a8ec-6a59d3595b9c",
       "name": "Validar_Datos_Reserva"
     },
     {
@@ -230,10 +230,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1008,
-        224
+        1248,
+        432
       ],
-      "id": "7fde7527-65c7-40aa-b689-a7c78e6cd156",
+      "id": "102ba388-061f-42ce-81db-a1d0e7379852",
       "name": "Respuesta_Error"
     },
     {
@@ -264,27 +264,27 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        432,
-        -64
+        672,
+        144
       ],
-      "id": "b595ce33-ff6a-45a8-9134-9b3dfa560be5",
+      "id": "d74419f7-1cb5-468f-b004-bdf1fadf7744",
       "name": "Datos_Validos"
     },
     {
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8",
+          "value": "1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI",
           "mode": "list",
           "cachedResultName": "Reservas_Restaurante_Plantilla_Automatizacion",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
-          "value": 705401066,
+          "value": 781421863,
           "mode": "list",
           "cachedResultName": "Mesas",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit#gid=705401066"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit#gid=781421863"
         },
         "filtersUI": {
           "values": [
@@ -299,15 +299,15 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        640,
-        -128
+        880,
+        80
       ],
-      "id": "7c805150-f690-4dea-90f5-5f0cb72ca649",
+      "id": "62526fb6-11c0-4430-b1bf-655f3bee6982",
       "name": "Verificar_Mesa",
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "SDvx0WLNkrVbQc34",
+          "id": "zGpuUioGBKVXsqzt",
           "name": "Google Sheets account"
         }
       }
@@ -316,17 +316,17 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8",
+          "value": "1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI",
           "mode": "list",
           "cachedResultName": "Reservas_Restaurante_Plantilla_Automatizacion",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
-          "value": 1838466325,
+          "value": 979112711,
           "mode": "list",
           "cachedResultName": "Reservas",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit#gid=1838466325"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit#gid=979112711"
         },
         "filtersUI": {
           "values": [
@@ -341,16 +341,16 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        816,
-        -128
+        1056,
+        80
       ],
-      "id": "b6ffb9bb-40a5-45b6-8754-ed41511650c4",
+      "id": "5f8e9996-4d2f-4449-9f68-f02ba4117fea",
       "name": "Verificar_Reservas",
       "alwaysOutputData": true,
       "executeOnce": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "SDvx0WLNkrVbQc34",
+          "id": "zGpuUioGBKVXsqzt",
           "name": "Google Sheets account"
         }
       }
@@ -362,10 +362,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        960,
-        -176
+        1200,
+        32
       ],
-      "id": "bd9ce367-3103-4533-9b3c-4f1245e2ab65",
+      "id": "97eb9fa9-ac84-4e07-aa94-32de2f2f1751",
       "name": "Comprobar_Disponibilidad"
     },
     {
@@ -373,17 +373,17 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8",
+          "value": "1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI",
           "mode": "list",
           "cachedResultName": "Reservas_Restaurante_Plantilla_Automatizacion",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
-          "value": 1838466325,
+          "value": 979112711,
           "mode": "list",
           "cachedResultName": "Reservas",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit#gid=1838466325"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit#gid=979112711"
         },
         "columns": {
           "mappingMode": "autoMapInputData",
@@ -502,19 +502,21 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
       },
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        1312,
-        -208
+        1552,
+        0
       ],
-      "id": "d6974953-a882-4a56-af18-9891d293839a",
+      "id": "ca0e3c4f-88ea-44ec-960c-7d1aefcc68ea",
       "name": "Registrar_Reserva",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "SDvx0WLNkrVbQc34",
+          "id": "zGpuUioGBKVXsqzt",
           "name": "Google Sheets account"
         }
       }
@@ -536,10 +538,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1328,
-        48
+        1568,
+        256
       ],
-      "id": "0e3701d2-07b8-462f-a968-2b1367315e91",
+      "id": "d3a6392d-76d6-433f-a500-8370d9274409",
       "name": "Respuesta_No_Disponible"
     },
     {
@@ -570,10 +572,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1104,
-        -48
+        1344,
+        160
       ],
-      "id": "401db0cb-3085-4cdd-af62-9d975e80cf42",
+      "id": "7dadd04f-b7e9-443b-8b72-af27b8ae9cf1",
       "name": "Mesa_Disponible"
     },
     {
@@ -599,10 +601,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        2208,
-        -208
+        2448,
+        0
       ],
-      "id": "552c5bb1-ae27-4169-9dde-8e67e0a3f77e",
+      "id": "b091ef51-9e79-48cc-a8bf-135c360023d1",
       "name": "Respuesta_Final"
     },
     {
@@ -616,15 +618,15 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        1760,
-        -208
+        2000,
+        0
       ],
-      "id": "efc86b38-38c7-4bca-af76-c5d284fb99c3",
+      "id": "adee7f2d-b348-4a82-a9d5-40eda0e848b0",
       "name": "Enviar_Correo",
       "webhookId": "bd402f07-3d17-4f02-ac18-dbc833ce4357",
       "credentials": {
         "gmailOAuth2": {
-          "id": "rnY64DTckO4VYOX9",
+          "id": "aXVT9VGmEH3VYEG4",
           "name": "Gmail account"
         }
       },
@@ -651,14 +653,14 @@
       "type": "n8n-nodes-base.googleCalendar",
       "typeVersion": 1.3,
       "position": [
-        1536,
-        -208
+        1776,
+        0
       ],
-      "id": "aa8bab4b-9e36-42e6-8f6b-27842cde368a",
+      "id": "54c1cc15-e547-49f7-9673-774bf1d6d56b",
       "name": "Crear_Evento",
       "credentials": {
         "googleCalendarOAuth2Api": {
-          "id": "A9A0w9F4OMyCczLu",
+          "id": "Gvm0wpLZyQEynqQt",
           "name": "Google Calendar account"
         }
       },
@@ -669,17 +671,17 @@
         "operation": "update",
         "documentId": {
           "__rl": true,
-          "value": "1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8",
+          "value": "1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI",
           "mode": "list",
           "cachedResultName": "Reservas_Restaurante_Plantilla_Automatizacion",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
-          "value": 1838466325,
+          "value": 979112711,
           "mode": "list",
           "cachedResultName": "Reservas",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TNEo2jKSvaw0eEk-sLCAgEiq1dNfHCe-S7pgtQDCez8/edit#gid=1838466325"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ytYH7gtRt6WdoZ-eFwCmIu0FT-IHdwWxa2CemjJnSLI/edit#gid=979112711"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -700,7 +702,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "nombre",
@@ -818,18 +821,18 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        1984,
-        -208
+        2224,
+        0
       ],
-      "id": "b345ad51-ba6c-41c6-bd30-b751584e6245",
+      "id": "16f3be8b-b1d0-4e4f-80dc-e035c449586c",
       "name": "Actualizar_Reserva",
-      "onError": "continueRegularOutput",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "SDvx0WLNkrVbQc34",
+          "id": "zGpuUioGBKVXsqzt",
           "name": "Google Sheets account"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     }
   ],
   "pinData": {},
@@ -1043,17 +1046,18 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "availableInMCP": true
   },
-  "versionId": "4e9bfa99-14f8-405d-b6d7-fc8622e4c242",
+  "versionId": "0f458a68-98af-4a25-a1d2-27b6abf44b72",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "aca6d48e329bccb0bd96f5cadf61441fd948d2f04e5fc69b7b3be76692a9d4e1"
+    "instanceId": "685bb804a8e0db0fd2d21ac7bf82872695393699f5ef45aa3e3d0324a536257b"
   },
   "nodeGroups": [],
-  "id": "LsweL7Ef7sgADMaU",
+  "id": "WyCnYIa7Ay8Ek1y3",
   "tags": []
 }
