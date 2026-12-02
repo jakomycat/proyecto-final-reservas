@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "peticion": {
+    "sessionId": "evid-080251-c",
+    "chatInput": "Confirmo la reserva.",
+    "confirmado": true,
+    "propuesta": {
+      "nombre": "Jacobo Chalarca Vásquez",
+      "correo": "jchalarcav@gmail.com",
+      "personas": 2,
+      "fecha": "2026-12-16",
+      "hora": "19:00",
+      "numero_mesa": 1
+    }
+  },
+  "status": 200,
+  "respuesta_cruda": {
+    "output": "La mesa ya tiene una reserva en ese horario."
+  },
+  "output": "La mesa ya tiene una reserva en ese horario.",
+  "propuesta": null,
+  "evidencia": [],
+  "reserva": null
+}

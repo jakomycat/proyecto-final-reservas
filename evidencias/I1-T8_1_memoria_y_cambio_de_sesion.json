@@ -1,0 +1,62 @@
+{
+  "url": "http://n8n:5678/webhook/agente-reservas",
+  "fecha": "2026-12-02T08:03:03",
+  "misma_sesion": [
+    {
+      "ok": true,
+      "peticion": {
+        "sessionId": "evid-080251-a",
+        "chatInput": "Hola, me llamo Jacobo Chalarca Vásquez y somos 2 personas.",
+        "confirmado": false
+      },
+      "status": 200,
+      "respuesta_cruda": {
+        "output": "Hola Jacobo. Gracias por contactarnos. Para preparar tu reserva necesito que me proporciones: tu correo electrónico, la fecha de la reserva y la hora de la reserva. ¿Podrías brindarme esos datos?",
+        "propuesta": null,
+        "evidencia": []
+      },
+      "output": "Hola Jacobo. Gracias por contactarnos. Para preparar tu reserva necesito que me proporciones: tu correo electrónico, la fecha de la reserva y la hora de la reserva. ¿Podrías brindarme esos datos?",
+      "propuesta": null,
+      "evidencia": [],
+      "reserva": null
+    },
+    {
+      "ok": true,
+      "peticion": {
+        "sessionId": "evid-080251-a",
+        "chatInput": "¿Cómo me llamo y cuántas personas somos?",
+        "confirmado": false
+      },
+      "status": 200,
+      "respuesta_cruda": {
+        "output": "Te llamas Jacobo Chalarca Vásquez y son 2 personas. Ya tengo esos datos.\n\nPara continuar con la reserva, aún necesito:\n\n- Correo electrónico\n- Fecha de la reserva\n- Hora de la reserva\n\n¿Podrías proporcionármelos?",
+        "propuesta": null,
+        "evidencia": []
+      },
+      "output": "Te llamas Jacobo Chalarca Vásquez y son 2 personas. Ya tengo esos datos.\n\nPara continuar con la reserva, aún necesito:\n\n- Correo electrónico\n- Fecha de la reserva\n- Hora de la reserva\n\n¿Podrías proporcionármelos?",
+      "propuesta": null,
+      "evidencia": [],
+      "reserva": null
+    }
+  ],
+  "sesion_nueva": [
+    {
+      "ok": true,
+      "peticion": {
+        "sessionId": "evid-080251-b",
+        "chatInput": "¿Cómo me llamo?",
+        "confirmado": false
+      },
+      "status": 200,
+      "respuesta_cruda": {
+        "output": "Aún no tengo tu nombre. ¿Podrías indicármelo para comenzar con tu reserva?",
+        "propuesta": null,
+        "evidencia": []
+      },
+      "output": "Aún no tengo tu nombre. ¿Podrías indicármelo para comenzar con tu reserva?",
+      "propuesta": null,
+      "evidencia": [],
+      "reserva": null
+    }
+  ]
+}

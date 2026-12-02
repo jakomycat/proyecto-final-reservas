@@ -1,0 +1,11 @@
+== Verificación del entorno (2026-12-02 08:02:36 -05) ==
+  [PASA]  comando docker disponible
+  [PASA]  contenedor n8n en ejecución
+  [PASA]  n8n alcanzable en http://n8n:5678 (red interna)
+  [FALLA] webhook /webhook/ping (HTTP 404)
+          -> importa n8n/pruebas/ping.json en n8n y publícalo (404 = no publicado)
+  [PASA]  dependencias de app/requirements.txt instaladas
+  [PASA]  app/*.py compila
+  [PASA]  pruebas automáticas: ................................................                         [100%]
+  [PASA]  sin secretos en archivos versionados
+== Resultado: 7 pasan, 1 fallan ==

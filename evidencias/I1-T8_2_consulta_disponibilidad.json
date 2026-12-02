@@ -1,0 +1,124 @@
+{
+  "turnos": [
+    {
+      "ok": true,
+      "peticion": {
+        "sessionId": "evid-080251-c",
+        "chatInput": "¿Hay mesa para 2 personas el 2026-12-16 a las 19:00? Soy Jacobo Chalarca Vásquez, mi correo es jchalarcav@gmail.com.",
+        "confirmado": false
+      },
+      "status": 200,
+      "respuesta_cruda": {
+        "output": "Hola Jacobo, he verificado la disponibilidad para el 2026-12-16 a las 19:00 para 2 personas. La mesa 1 está disponible. Por favor revise la siguiente información y confirme la solicitud:",
+        "propuesta": {
+          "nombre": "Jacobo Chalarca Vásquez",
+          "correo": "jchalarcav@gmail.com",
+          "personas": 2,
+          "fecha": "2026-12-16",
+          "hora": "19:00",
+          "numero_mesa": 1
+        },
+        "evidencia": [
+          {
+            "herramienta": "Consultar_Mesas",
+            "entrada": null,
+            "resultado": [
+              {
+                "numero_mesa": 1,
+                "capacidad": 2,
+                "estado_mesa": "Disponible"
+              },
+              {
+                "numero_mesa": 2,
+                "capacidad": 2,
+                "estado_mesa": "Disponible"
+              },
+              {
+                "numero_mesa": 3,
+                "capacidad": 4,
+                "estado_mesa": "Disponible"
+              },
+              {
+                "numero_mesa": 4,
+                "capacidad": 4,
+                "estado_mesa": "Disponible"
+              },
+              {
+                "numero_mesa": 5,
+                "capacidad": 6,
+                "estado_mesa": "Disponible"
+              },
+              {
+                "numero_mesa": 6,
+                "capacidad": 2,
+                "estado_mesa": "Disponible"
+              }
+            ]
+          },
+          {
+            "herramienta": "Consultar_Reservas",
+            "entrada": {
+              "fecha": "2026-12-16"
+            },
+            "resultado": []
+          }
+        ]
+      },
+      "output": "Hola Jacobo, he verificado la disponibilidad para el 2026-12-16 a las 19:00 para 2 personas. La mesa 1 está disponible. Por favor revise la siguiente información y confirme la solicitud:",
+      "propuesta": {
+        "nombre": "Jacobo Chalarca Vásquez",
+        "correo": "jchalarcav@gmail.com",
+        "personas": 2,
+        "fecha": "2026-12-16",
+        "hora": "19:00",
+        "numero_mesa": 1
+      },
+      "evidencia": [
+        {
+          "herramienta": "Consultar_Mesas",
+          "entrada": null,
+          "resultado": [
+            {
+              "numero_mesa": 1,
+              "capacidad": 2,
+              "estado_mesa": "Disponible"
+            },
+            {
+              "numero_mesa": 2,
+              "capacidad": 2,
+              "estado_mesa": "Disponible"
+            },
+            {
+              "numero_mesa": 3,
+              "capacidad": 4,
+              "estado_mesa": "Disponible"
+            },
+            {
+              "numero_mesa": 4,
+              "capacidad": 4,
+              "estado_mesa": "Disponible"
+            },
+            {
+              "numero_mesa": 5,
+              "capacidad": 6,
+              "estado_mesa": "Disponible"
+            },
+            {
+              "numero_mesa": 6,
+              "capacidad": 2,
+              "estado_mesa": "Disponible"
+            }
+          ]
+        },
+        {
+          "herramienta": "Consultar_Reservas",
+          "entrada": {
+            "fecha": "2026-12-16"
+          },
+          "resultado": []
+        }
+      ],
+      "reserva": null
+    }
+  ]
+}

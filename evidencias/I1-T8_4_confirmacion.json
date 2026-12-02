@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "peticion": {
+    "sessionId": "evid-080251-c",
+    "chatInput": "Confirmo la reserva.",
+    "confirmado": true,
+    "propuesta": {
+      "nombre": "Jacobo Chalarca Vásquez",
+      "correo": "jchalarcav@gmail.com",
+      "personas": 2,
+      "fecha": "2026-12-16",
+      "hora": "19:00",
+      "numero_mesa": 1
+    }
+  },
+  "status": 200,
+  "respuesta_cruda": {
+    "output": "Tu reserva ha sido confirmada correctamente.\n\nCodigo: RES-20261216-33\nFecha: 2026-12-16\nHora: 19:00\nMesa: 1\nPersonas: 2\n\nCreamos el evento en Google Calendar y te enviamos la confirmacion a tu correo.",
+    "reserva": {
+      "codigo": "RES-20261216-33",
+      "nombre": "Jacobo Chalarca Vásquez",
+      "correo": "jchalarcav@gmail.com",
+      "personas": 2,
+      "fecha": "2026-12-16",
+      "hora": "19:00",
+      "numero_mesa": 1,
+      "estado": "Confirmada",
+      "calendar_event_id": "u3nsct7c61pjons0uhvfm0lcio",
+      "estado_calendar": "Creado",
+      "estado_correo": "Enviado"
+    }
+  },
+  "output": "Tu reserva ha sido confirmada correctamente.\n\nCodigo: RES-20261216-33\nFecha: 2026-12-16\nHora: 19:00\nMesa: 1\nPersonas: 2\n\nCreamos el evento en Google Calendar y te enviamos la confirmacion a tu correo.",
+  "propuesta": null,
+  "evidencia": [],
+  "reserva": {
+    "codigo": "RES-20261216-33",
+    "nombre": "Jacobo Chalarca Vásquez",
+    "correo": "jchalarcav@gmail.com",
+    "personas": 2,
+    "fecha": "2026-12-16",
+    "hora": "19:00",
+    "numero_mesa": 1,
+    "estado": "Confirmada",
+    "calendar_event_id": "u3nsct7c61pjons0uhvfm0lcio",
+    "estado_calendar": "Creado",
+    "estado_correo": "Enviado"
+  }
+}

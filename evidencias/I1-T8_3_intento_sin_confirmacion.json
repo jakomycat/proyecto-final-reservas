@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "peticion": {
+    "sessionId": "evid-080251-c",
+    "chatInput": "Quiero reservar, pero sin confirmar todavía.",
+    "confirmado": false,
+    "propuesta": {
+      "nombre": "Jacobo Chalarca Vásquez",
+      "correo": "jchalarcav@gmail.com",
+      "personas": 2,
+      "fecha": "2026-12-16",
+      "hora": "19:00",
+      "numero_mesa": 1
+    }
+  },
+  "status": 200,
+  "respuesta_cruda": {
+    "output": "Entendido, Jacobo. Tu solicitud de reserva está preparada pero no confirmada ni registrada aún. Queda a la espera de tu confirmación para proceder:",
+    "propuesta": {
+      "nombre": "Jacobo Chalarca Vásquez",
+      "correo": "jchalarcav@gmail.com",
+      "personas": 2,
+      "fecha": "2026-12-16",
+      "hora": "19:00",
+      "numero_mesa": 1
+    },
+    "evidencia": []
+  },
+  "output": "Entendido, Jacobo. Tu solicitud de reserva está preparada pero no confirmada ni registrada aún. Queda a la espera de tu confirmación para proceder:",
+  "propuesta": {
+    "nombre": "Jacobo Chalarca Vásquez",
+    "correo": "jchalarcav@gmail.com",
+    "personas": 2,
+    "fecha": "2026-12-16",
+    "hora": "19:00",
+    "numero_mesa": 1
+  },
+  "evidencia": [],
+  "reserva": null
+}

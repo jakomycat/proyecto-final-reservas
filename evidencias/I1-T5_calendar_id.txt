@@ -1,0 +1,1 @@
+RESERVAS_CALENDAR_ID definido en el contenedor n8n: c_097d…@group.calendar.google.com
