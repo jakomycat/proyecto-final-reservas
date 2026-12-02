@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspaces/Proyecto-Final-Reservas
+configfile: pytest.ini
+testpaths: tests
+collected 48 items
+
+tests/test_app_ui.py ......                                              [ 12%]
+tests/test_cliente.py .....................                              [ 56%]
+tests/test_comprobante.py ....                                           [ 64%]
+tests/test_demo_backend.py .................                             [100%]
+
+============================== 48 passed in 1.89s ==============================

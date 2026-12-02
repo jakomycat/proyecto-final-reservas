@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Genera la presentación del proyecto (Grupo04_Reservas) en PDF.
 
-Salida: Diapositivas/Presentacion.pdf  (10 diapositivas, formato apaisado 16:9).
+Salida: Presentacion.pdf (raíz del repo, como pide el enunciado)  (10 diapositivas, formato apaisado 16:9).
 Uso:  python scripts/generar_diapositivas.py
 """
 
@@ -27,7 +27,7 @@ NEGRO = HexColor("#1A1A1A")
 
 MX = 18 * mm  # margen horizontal
 
-SALIDA = os.path.join(os.path.dirname(__file__), "..", "Diapositivas", "Presentacion.pdf")
+SALIDA = os.path.join(os.path.dirname(__file__), "..", "Presentacion.pdf")
 
 
 def wrap(c, texto, font, size, max_w):

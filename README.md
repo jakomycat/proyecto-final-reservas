@@ -58,10 +58,10 @@ Variables: ver [`app/.env.example`](app/.env.example). El ID del calendario se d
 | `skills/` | fichas reutilizables con el conocimiento propio del proyecto |
 | `scripts/` | verificación del entorno, del contrato y de secretos |
 | `tests/` | pruebas automáticas del cliente: contrato v2, modo demo, PDF e interfaz (`python -m pytest -v`) |
-| `evidencias/` | comprobante PDF de ejemplo (la evidencia de cada tarea está descrita en `TASKS.md`) |
+| `evidencias/` | evidencia de cierre de cada tarea contra el sistema real (índice en `evidencias/README.md`) |
 | `pytest.ini` | configuración de las pruebas (`python -m pytest -v` desde la raíz) |
 | `.devcontainer/` | definición del Codespace (Docker Compose: `dev` + `n8n`) |
-| `Presentacion.pdf` | presentación final y su archivo fuente |
+| `Presentacion.pdf` | presentación final (10 diapositivas); fuente: `scripts/generar_diapositivas.py` |
 
 ## Guion de la demostración (10 minutos)
 
@@ -91,4 +91,4 @@ Si queda tiempo: repetir la confirmación para mostrar el rechazo por duplicado 
 
 - Repositorio: <https://github.com/jakomycat/proyecto-final-reservas>
 - Demostración: en vivo durante la sustentación, con el guion de arriba.
-- Presentación: [`Presentacion.pdf`](Presentacion.pdf) y su archivo fuente en la raíz del repo.
+- Presentación: [`Presentacion.pdf`](Presentacion.pdf), generada con [`scripts/generar_diapositivas.py`](scripts/generar_diapositivas.py).
